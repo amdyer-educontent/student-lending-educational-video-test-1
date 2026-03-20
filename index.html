@@ -1,0 +1,1791 @@
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<!-- Perplexity Computer Attribution -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoFi Private Student Loans — Visual Storyboard</title>
+
+<!-- Larsseit Extra Bold via CDN fallback + TT Norms via Google Fonts proxy -->
+<!-- Since Larsseit is a commercial font, we load it via @font-face with a CDN,
+     and use TT Norms as the secondary body font via a similar approach.
+     Fallback chain: Larsseit → Helvetica Neue Bold → system-ui for display
+                     TT Norms → Inter → system-ui for body -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter as TT Norms fallback (closest system-available match) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   FONT LOADING
+   Larsseit ExtraBold → local/system fallback chain
+   TT Norms → Inter (closest match available via CDN)
+===================================================== */
+@font-face {
+  font-family: 'Larsseit';
+  font-weight: 800;
+  font-style: normal;
+  /* Attempt to use locally installed version first */
+  src: local('Larsseit ExtraBold'), local('Larsseit-ExtraBold'),
+       local('LarsseitExtraBold');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TTNorms';
+  font-weight: 400 700;
+  font-style: normal;
+  src: local('TT Norms'), local('TTNorms'), local('TT Norms Pro');
+  font-display: swap;
+}
+
+/* =====================================================
+   DESIGN TOKENS — SoFi Official Brand Palette
+===================================================== */
+:root {
+  /* === SoFi Official Colors === */
+  --sofi-blue:      #00A2C7;
+  --sofi-ink:       #201747;
+  --sofi-karl:      #E5E1E6;
+  --sofi-buttercup: #FED880;
+  --sofi-cantaloupe:#DD7975;
+  --sofi-poppy:     #E03E52;
+  --sofi-berry:     #A60261;
+  --sofi-eggplant:  #330072;
+  --sofi-gunmetal:  #53565A;
+  --sofi-taupe:     #AB989D;
+  --sofi-bone:      #F9F6EE;
+
+  /* Typography */
+  --font-display: 'Larsseit', 'Helvetica Neue', 'Arial Black', system-ui;
+  --font-body:    'TTNorms', 'Inter', 'Helvetica Neue', system-ui;
+
+  /* Type scale */
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+
+  /* Spacing */
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
+  --space-4: 1rem;    --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem;    --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  /* Radii */
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-out: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* === DARK THEME (default) === */
+:root, [data-theme="dark"] {
+  --color-bg:             #0e0c1a;
+  --color-surface:        #160f2e;
+  --color-surface-2:      #1c1440;
+  --color-surface-offset: #221956;
+  --color-divider:        rgba(255,255,255,0.08);
+  --color-border:         rgba(255,255,255,0.12);
+  --color-text:           #F9F6EE;     /* Bone */
+  --color-text-muted:     #AB989D;     /* Taupe */
+  --color-text-faint:     rgba(171,152,157,0.5);
+  --color-primary:        #00A2C7;     /* SoFi Blue */
+  --color-accent:         #FED880;     /* Buttercup */
+  --color-accent2:        #DD7975;     /* Cantaloupe */
+  --color-danger:         #E03E52;     /* Poppy */
+  --color-berry:          #A60261;     /* Berry */
+  --color-deep:           #330072;     /* Eggplant */
+  --color-ink:            #201747;     /* Ink */
+  --shadow-frame: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+/* === LIGHT THEME === */
+[data-theme="light"] {
+  --color-bg:             #F9F6EE;     /* Bone */
+  --color-surface:        #ffffff;
+  --color-surface-2:      #F9F6EE;
+  --color-surface-offset: #E5E1E6;     /* Karl */
+  --color-divider:        rgba(32,23,71,0.08);
+  --color-border:         rgba(32,23,71,0.14);
+  --color-text:           #201747;     /* Ink */
+  --color-text-muted:     #53565A;     /* Gunmetal */
+  --color-text-faint:     #AB989D;     /* Taupe */
+  --color-primary:        #00A2C7;     /* SoFi Blue */
+  --color-accent:         #FED880;     /* Buttercup */
+  --color-accent2:        #DD7975;     /* Cantaloupe */
+  --color-danger:         #E03E52;     /* Poppy */
+  --color-berry:          #A60261;     /* Berry */
+  --color-deep:           #330072;     /* Eggplant */
+  --color-ink:            #201747;     /* Ink */
+  --shadow-frame: 0 4px 24px rgba(32,23,71,0.12);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-bg: #F9F6EE; --color-surface: #ffffff; --color-surface-2: #F9F6EE;
+    --color-surface-offset: #E5E1E6; --color-divider: rgba(32,23,71,0.08);
+    --color-border: rgba(32,23,71,0.14);
+    --color-text: #201747; --color-text-muted: #53565A; --color-text-faint: #AB989D;
+    --color-primary: #00A2C7; --color-accent: #FED880; --color-accent2: #DD7975;
+    --color-danger: #E03E52; --color-deep: #330072; --color-ink: #201747;
+    --shadow-frame: 0 4px 24px rgba(32,23,71,0.12);
+  }
+}
+
+/* =====================================================
+   BASE RESET
+===================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+}
+img, svg { display: block; max-width: 100%; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+
+/* =====================================================
+   HEADER
+===================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-4) var(--space-8);
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-theme="dark"] .site-header { background: rgba(14,12,26,0.92); backdrop-filter: blur(16px); }
+[data-theme="light"] .site-header { background: rgba(249,246,238,0.95); backdrop-filter: blur(12px); }
+
+.header-brand { display: flex; align-items: center; gap: var(--space-3); }
+.header-logo-mark {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: #00A2C7;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.header-brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+.header-brand-sub {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+.header-actions { display: flex; align-items: center; gap: var(--space-3); }
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 12px; border-radius: var(--radius-full);
+  font-size: var(--text-xs); font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  font-family: var(--font-body);
+}
+.badge-blue  { background: #00A2C7; color: #fff; }
+.badge-buttercup { background: #FED880; color: #201747; }
+
+.theme-toggle {
+  width: 34px; height: 34px; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  transition: all var(--ease-out);
+}
+.theme-toggle:hover { color: var(--color-text); border-color: var(--color-primary); }
+
+/* =====================================================
+   INTRO SECTION
+===================================================== */
+.intro {
+  max-width: 800px; margin: 0 auto;
+  padding: var(--space-16) var(--space-8) var(--space-12);
+  text-align: center;
+}
+.intro-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase;
+  color: #00A2C7; font-weight: 700; margin-bottom: var(--space-4);
+}
+.intro-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+[data-theme="dark"] .intro-title { color: #F9F6EE; }
+.intro-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  max-width: 580px; margin: 0 auto var(--space-8);
+  line-height: 1.55;
+}
+.intro-meta {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-6); flex-wrap: wrap;
+}
+.intro-meta-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+.intro-meta-dot { width: 6px; height: 6px; border-radius: 50%; background: #00A2C7; flex-shrink: 0; }
+
+/* =====================================================
+   STORYBOARD GRID
+===================================================== */
+.storyboard-grid {
+  max-width: 1380px; margin: 0 auto;
+  padding: 0 var(--space-8) var(--space-24);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-8);
+}
+
+/* =====================================================
+   FRAME CARD
+===================================================== */
+.frame-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-frame);
+  transition: transform var(--ease-out), box-shadow var(--ease-out);
+  display: flex; flex-direction: column;
+}
+.frame-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+[data-theme="light"] .frame-card:hover { box-shadow: 0 12px 40px rgba(32,23,71,0.18); }
+
+.frame-number-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-divider);
+}
+.frame-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.frame-tag {
+  font-family: var(--font-body);
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 2px 10px; border-radius: var(--radius-sm);
+}
+/* Tag colors using SoFi palette */
+.tag-opening   { background: rgba(0,162,199,0.18);  color: #00A2C7; }
+.tag-federal   { background: rgba(51,0,114,0.2);     color: #7a4fd6; }
+.tag-visual    { background: rgba(254,216,128,0.2);  color: #b08a00; }
+.tag-warning   { background: rgba(224,62,82,0.18);   color: #E03E52; }
+.tag-brand     { background: rgba(166,2,97,0.18);    color: #A60261; }
+[data-theme="dark"] .tag-federal  { background: rgba(120,90,200,0.2); color: #a97ff8; }
+[data-theme="dark"] .tag-visual   { background: rgba(254,216,128,0.15); color: #FED880; }
+[data-theme="dark"] .tag-warning  { background: rgba(224,62,82,0.18); color: #f87385; }
+[data-theme="dark"] .tag-brand    { background: rgba(166,2,97,0.25); color: #e058ab; }
+
+/* Frame canvas — 16:9 visual illustration */
+.frame-canvas {
+  width: 100%; aspect-ratio: 16/9;
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+
+/* Frame info area */
+.frame-info { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+.frame-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+.frame-script {
+  font-family: var(--font-body);
+  font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.55;
+  border-left: 3px solid #00A2C7; padding-left: var(--space-4); font-style: italic;
+}
+.frame-notes {
+  font-family: var(--font-body);
+  font-size: var(--text-xs); color: var(--color-text-faint);
+  display: flex; align-items: flex-start; gap: var(--space-2);
+}
+.frame-notes-icon { flex-shrink: 0; margin-top: 1px; opacity: 0.6; }
+
+/* =====================================================
+   SHARED CANVAS UTILITY CLASSES
+===================================================== */
+/* Backgrounds using SoFi colors */
+.bg-ink       { background: #201747; }
+.bg-eggplant  { background: #330072; }
+.bg-ink-deep  { background: linear-gradient(145deg, #201747 0%, #330072 100%); }
+.bg-ink-blue  { background: linear-gradient(145deg, #201747 0%, #003d55 100%); }
+.bg-dark-egg  { background: linear-gradient(160deg, #160f2e 0%, #330072 100%); }
+.bg-bone      { background: #F9F6EE; }
+.bg-bone-gradient { background: linear-gradient(135deg, #F9F6EE, #E5E1E6); }
+
+/* =====================================================
+   FRAME 01 — Opening / Emotional Hook
+===================================================== */
+.f1-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #201747 0%, #330072 60%, #201747 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.f1-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(254,216,128,0.35) 1px, transparent 1px);
+  background-size: 36px 36px; opacity: 0.5;
+}
+.f1-glow {
+  position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
+  width: 280px; height: 140px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,162,199,0.25), transparent 70%);
+}
+.f1-content { position: relative; z-index: 2; text-align: center; padding: var(--space-6); }
+.f1-cap {
+  width: 64px; height: 64px; margin: 0 auto var(--space-4);
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.f1-cap-board {
+  position: absolute; top: 18px; left: 0; right: 0;
+  height: 7px; background: #FED880; border-radius: 1px;
+  transform: perspective(80px) rotateX(18deg);
+  box-shadow: 0 2px 8px rgba(254,216,128,0.4);
+}
+.f1-cap-body {
+  position: absolute; bottom: 0; left: 14px; right: 14px;
+  height: 26px; background: #FED880; border-radius: 3px 3px 0 0;
+}
+.f1-tassel {
+  position: absolute; top: 16px; right: 8px; width: 2px; height: 22px;
+  background: #00A2C7;
+}
+.f1-tassel::after {
+  content: ''; position: absolute; bottom: 0; left: -4px;
+  width: 10px; height: 10px; border-radius: 50%; background: #00A2C7;
+}
+.f1-headline {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1.1rem, 2vw, 1.7rem);
+  color: #F9F6EE; line-height: 1.2; letter-spacing: -0.01em;
+}
+.f1-sub {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+  color: rgba(229,225,230,0.7); letter-spacing: 0.02em;
+}
+
+/* =====================================================
+   FRAME 02 — Federal Loans Intro
+===================================================== */
+.f2-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(155deg, #201747 0%, #003f5c 100%);
+  display: flex; align-items: center; gap: var(--space-6); padding: var(--space-6);
+  position: relative; overflow: hidden;
+}
+.f2-bg-arc {
+  position: absolute; bottom: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  border: 40px solid rgba(0,162,199,0.12);
+}
+.f2-shield {
+  flex-shrink: 0; width: 76px; height: 88px;
+  background: linear-gradient(160deg, #00A2C7, #0079a0);
+  clip-path: polygon(50% 0%, 100% 14%, 100% 60%, 50% 100%, 0% 60%, 0% 14%);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(0,162,199,0.4);
+}
+.f2-shield-icon { font-size: 28px; }
+.f2-text-area { flex: 1; }
+.f2-label {
+  font-family: var(--font-body); font-size: clamp(0.58rem, 0.9vw, 0.72rem);
+  text-transform: uppercase; letter-spacing: 0.14em; color: rgba(229,225,230,0.6); margin-bottom: 6px;
+}
+.f2-loan-name {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1rem, 1.8vw, 1.45rem); color: #F9F6EE; line-height: 1.2;
+  letter-spacing: -0.01em; margin-bottom: 10px;
+}
+.f2-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.f2-pill {
+  padding: 3px 10px; border-radius: var(--radius-full);
+  font-family: var(--font-body); font-size: clamp(0.52rem, 0.82vw, 0.68rem); font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  background: rgba(255,255,255,0.1); color: rgba(229,225,230,0.9);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.f2-pill.blue { background: rgba(0,162,199,0.2); color: #00A2C7; border-color: rgba(0,162,199,0.35); }
+
+/* =====================================================
+   FRAME 03 — Federal Benefits Checklist
+===================================================== */
+.f3-bg {
+  width: 100%; height: 100%;
+  background: #201747;
+  padding: var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-3);
+  position: relative;
+}
+.f3-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+  letter-spacing: 0.1em; text-transform: uppercase; color: #00A2C7;
+}
+.f3-item { display: flex; align-items: center; gap: var(--space-3); }
+.f3-check {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: #00A2C7;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white; font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,162,199,0.4);
+}
+.f3-item-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 1.05vw, 0.82rem); color: rgba(249,246,238,0.88);
+}
+.f3-item-text strong { color: #FED880; font-weight: 700; }
+.f3-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.06); margin: 1px 0; }
+.f3-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, #00A2C7, #330072); }
+.f3-glow {
+  position: absolute; bottom: 0; right: 0; width: 130px; height: 100px;
+  background: radial-gradient(ellipse, rgba(0,162,199,0.1), transparent);
+  pointer-events: none;
+}
+
+/* =====================================================
+   FRAME 04 — The Gap Visual
+===================================================== */
+.f4-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(175deg, #201747 0%, #160f2e 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: var(--space-5) var(--space-6); gap: var(--space-4); position: relative;
+}
+.f4-label-row { display: flex; justify-content: space-between; width: 100%; max-width: 310px; }
+.f4-label-text {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.58rem, 0.88vw, 0.7rem);
+  text-transform: uppercase; letter-spacing: 0.1em; color: rgba(229,225,230,0.55);
+}
+.f4-track {
+  width: 100%; max-width: 310px; height: 34px;
+  background: rgba(255,255,255,0.05); border-radius: var(--radius-md);
+  position: relative; overflow: visible;
+}
+.f4-fill-federal {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 62%;
+  background: linear-gradient(90deg, #00A2C7, #0079a0);
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  display: flex; align-items: center; padding-left: 10px;
+}
+.f4-fill-fed-label {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.55rem, 0.82vw, 0.68rem); color: white; letter-spacing: 0.05em;
+}
+.f4-gap-fill {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 38%;
+  border: 2px dashed rgba(254,216,128,0.5); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: rgba(254,216,128,0.07);
+  display: flex; align-items: center; justify-content: center;
+}
+.f4-gap-amount {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.55rem, 0.88vw, 0.7rem); color: #FED880;
+}
+.f4-gap-indicator {
+  position: absolute; right: 2%; top: -26px; width: 38%;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.f4-gap-brace { font-size: 16px; color: #FED880; line-height: 1; }
+.f4-gap-text {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.52rem, 0.8vw, 0.65rem); color: #FED880; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.f4-legend { display: flex; gap: var(--space-4); }
+.f4-legend-item { display: flex; align-items: center; gap: 6px; }
+.f4-legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.f4-legend-label {
+  font-family: var(--font-body); font-size: clamp(0.58rem, 0.85vw, 0.7rem); color: rgba(229,225,230,0.55);
+}
+
+/* =====================================================
+   FRAME 05 — Private Lenders
+===================================================== */
+.f5-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(150deg, #160f2e 0%, #201747 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-5);
+}
+.f5-title {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.6rem, 0.92vw, 0.75rem);
+  text-transform: uppercase; letter-spacing: 0.12em; color: rgba(229,225,230,0.45);
+}
+.f5-lenders { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+.f5-lender-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4);
+  display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 74px;
+}
+.f5-lender-icon { font-size: 22px; }
+.f5-lender-name {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.55rem, 0.82vw, 0.68rem); color: rgba(249,246,238,0.8); text-align: center;
+}
+.f5-connector {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: rgba(255,255,255,0.25);
+}
+.f5-connector-line { width: 30px; height: 1px; background: rgba(255,255,255,0.1); }
+.f5-bottom {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem); color: rgba(229,225,230,0.55); text-align: center; max-width: 260px;
+}
+.f5-bottom span { color: #00A2C7; font-weight: 700; }
+
+/* =====================================================
+   FRAME 06 — Credit Check / Cosigner
+===================================================== */
+.f6-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, #201747 0%, #330072 100%);
+  display: flex; align-items: center; gap: var(--space-5); padding: var(--space-6);
+  position: relative; overflow: hidden;
+}
+.f6-glow {
+  position: absolute; left: -30px; top: 50%; transform: translateY(-50%);
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,162,199,0.18), transparent);
+  pointer-events: none;
+}
+.f6-score-ring { flex-shrink: 0; width: 88px; height: 88px; position: relative; }
+.f6-ring-svg { width: 88px; height: 88px; transform: rotate(-90deg); }
+.f6-ring-bg  { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 6; }
+.f6-ring-fill { fill: none; stroke: url(#scoreGrad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 55; }
+.f6-score-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.f6-score-val {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 1.35rem; color: #F9F6EE; line-height: 1;
+}
+.f6-score-label {
+  font-family: var(--font-body); font-size: 0.52rem;
+  text-transform: uppercase; letter-spacing: 0.1em; color: rgba(229,225,230,0.55);
+}
+.f6-info { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); }
+.f6-heading {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem); color: #F9F6EE; letter-spacing: -0.01em;
+}
+.f6-row { display: flex; align-items: flex-start; gap: 8px; }
+.f6-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.f6-dot-warn  { background: #DD7975; }
+.f6-dot-ok    { background: #00A2C7; }
+.f6-row-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem); color: rgba(249,246,238,0.78);
+}
+.f6-cosigner-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(254,216,128,0.15); border: 1px solid rgba(254,216,128,0.3);
+  border-radius: var(--radius-full); padding: 4px 12px;
+  font-family: var(--font-body); font-size: clamp(0.58rem, 0.85vw, 0.7rem); font-weight: 700;
+  color: #FED880; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* =====================================================
+   FRAME 07 — Fixed vs Variable Rates
+===================================================== */
+.f7-bg {
+  width: 100%; height: 100%;
+  background: #201747;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-3); padding: var(--space-5); position: relative;
+}
+.f7-heading {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem);
+  text-transform: uppercase; letter-spacing: 0.1em; color: rgba(229,225,230,0.45);
+}
+.f7-cards-row { display: flex; gap: var(--space-4); width: 100%; justify-content: center; align-items: center; }
+.f7-rate-card {
+  flex: 1; max-width: 136px; border-radius: var(--radius-lg); padding: var(--space-4);
+  display: flex; flex-direction: column; gap: var(--space-2); position: relative; overflow: hidden;
+}
+.f7-rate-card.fixed   { background: rgba(0,162,199,0.12);  border: 1px solid rgba(0,162,199,0.3);  }
+.f7-rate-card.variable{ background: rgba(254,216,128,0.1); border: 1px solid rgba(254,216,128,0.28); }
+.f7-rate-type {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.58rem, 0.88vw, 0.7rem); text-transform: uppercase; letter-spacing: 0.1em;
+}
+.f7-rate-card.fixed   .f7-rate-type { color: #00A2C7; }
+.f7-rate-card.variable .f7-rate-type { color: #FED880; }
+.f7-rate-value {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem); color: #F9F6EE; line-height: 1; letter-spacing: -0.01em;
+}
+.f7-rate-note {
+  font-family: var(--font-body);
+  font-size: clamp(0.55rem, 0.8vw, 0.68rem); color: rgba(249,246,238,0.5); line-height: 1.4;
+}
+.f7-rate-bar { height: 3px; border-radius: 2px; margin-top: 4px; }
+.f7-rate-bar.fixed-bar   { background: linear-gradient(90deg, #00A2C7, #0079a0); }
+.f7-rate-bar.variable-bar{ background: linear-gradient(90deg, #FED880, #DD7975); }
+.f7-vs {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.65rem, 0.95vw, 0.8rem); color: rgba(229,225,230,0.3); letter-spacing: 0.06em;
+}
+.f7-bottom {
+  font-family: var(--font-body);
+  font-size: clamp(0.58rem, 0.88vw, 0.7rem); color: rgba(229,225,230,0.45); text-align: center;
+}
+.f7-bottom span { color: rgba(229,225,230,0.75); font-weight: 600; }
+
+/* =====================================================
+   FRAME 08 — Repayment Comparison
+===================================================== */
+.f8-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(155deg, #0f0928 0%, #201747 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-5) var(--space-6); gap: var(--space-3); position: relative;
+}
+.f8-heading {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.88rem, 1.4vw, 1.08rem); color: #F9F6EE; line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.f8-row { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
+.f8-federal-row { background: rgba(0,162,199,0.1); border: 1px solid rgba(0,162,199,0.2); }
+.f8-private-row { background: rgba(224,62,82,0.09); border: 1px solid rgba(224,62,82,0.2); }
+.f8-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.f8-row-label {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.58rem, 0.88vw, 0.72rem); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.f8-federal-row .f8-row-label { color: #00A2C7; }
+.f8-private-row .f8-row-label { color: #E03E52; }
+.f8-row-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.58rem, 0.88vw, 0.72rem); color: rgba(249,246,238,0.65); margin-top: 2px; line-height: 1.45;
+}
+
+/* =====================================================
+   FRAME 09 — Federal vs. Private Side-by-Side
+===================================================== */
+.f9-bg { width: 100%; height: 100%; background: #160f2e; display: flex; align-items: stretch; position: relative; }
+.f9-half { flex: 1; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.f9-half.federal { background: rgba(0,162,199,0.08); border-right: 1px solid var(--color-divider); }
+.f9-half.private { background: rgba(51,0,114,0.15); }
+.f9-half-label {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.52rem, 0.82vw, 0.65rem); text-transform: uppercase; letter-spacing: 0.12em;
+}
+.f9-half.federal .f9-half-label { color: #00A2C7; }
+.f9-half.private .f9-half-label { color: #a97ff8; }
+.f9-half-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.8rem, 1.25vw, 1rem); color: #F9F6EE; line-height: 1.25; letter-spacing: -0.01em;
+}
+.f9-attr { display: flex; flex-direction: column; gap: 2px; }
+.f9-attr-key {
+  font-family: var(--font-body);
+  font-size: clamp(0.5rem, 0.75vw, 0.62rem); text-transform: uppercase; letter-spacing: 0.08em; color: rgba(249,246,238,0.35);
+}
+.f9-attr-val {
+  font-family: var(--font-body);
+  font-size: clamp(0.58rem, 0.88vw, 0.72rem); font-weight: 600;
+}
+.f9-attr-val.good    { color: #00A2C7; }
+.f9-attr-val.neutral { color: #AB989D; }
+.f9-attr-val.warn    { color: #DD7975; }
+.f9-divider-label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  background: #201747; border: 1px solid rgba(0,162,199,0.3);
+  border-radius: var(--radius-full); width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 0.58rem; color: rgba(249,246,238,0.6); z-index: 10;
+}
+
+/* =====================================================
+   FRAME 10 — Three Questions
+===================================================== */
+.f10-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, #201747 0%, #160f2e 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-4) var(--space-5); gap: var(--space-3); position: relative;
+}
+.f10-eyebrow {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.58rem, 0.88vw, 0.72rem); text-transform: uppercase; letter-spacing: 0.12em; color: rgba(229,225,230,0.4);
+}
+.f10-q {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4);
+}
+.f10-q-num {
+  flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.68rem, 1vw, 0.82rem); color: white;
+}
+.f10-q1 .f10-q-num { background: #00A2C7; }
+.f10-q2 .f10-q-num { background: #A60261; }
+.f10-q3 .f10-q-num { background: #330072; box-shadow: 0 0 12px rgba(51,0,114,0.5); }
+.f10-q-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 0.92vw, 0.76rem); color: rgba(249,246,238,0.82); line-height: 1.45;
+}
+.f10-glow {
+  position: absolute; top: -10px; right: -10px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,162,199,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+/* =====================================================
+   FRAME 11 — Decision Moment
+===================================================== */
+.f11-bg {
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at 35% 45%, #330072 0%, #201747 60%, #160f2e 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-6); text-align: center; position: relative;
+}
+.f11-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(0,162,199,0.07), transparent 60%); pointer-events: none; }
+.f11-icon-row { display: flex; gap: var(--space-3); align-items: center; }
+.f11-icon-bubble {
+  width: 50px; height: 50px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.f11-icon-bubble.a { background: rgba(0,162,199,0.18); border: 2px solid rgba(0,162,199,0.35); }
+.f11-icon-bubble.b { background: rgba(254,216,128,0.18); border: 2px solid rgba(254,216,128,0.35); }
+.f11-plus {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 1.2rem; color: rgba(229,225,230,0.3);
+}
+.f11-question {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem); color: #F9F6EE; line-height: 1.25; max-width: 250px;
+  letter-spacing: -0.01em;
+}
+.f11-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem); color: rgba(229,225,230,0.55); max-width: 240px; line-height: 1.5;
+}
+
+/* =====================================================
+   FRAME 12 — Gap Closed / Path Complete
+===================================================== */
+.f12-bg {
+  width: 100%; height: 100%; background: #201747;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-5); position: relative;
+}
+.f12-checkmark {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #00A2C7, #0079a0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: white;
+  box-shadow: 0 0 30px rgba(0,162,199,0.45);
+}
+.f12-path-row { display: flex; align-items: center; width: 100%; max-width: 300px; }
+.f12-node {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+}
+.f12-node.a { background: #00A2C7; }
+.f12-node.b { background: #330072; border: 2px solid rgba(169,127,248,0.6); }
+.f12-node.c { background: linear-gradient(135deg, #00A2C7, #330072); }
+.f12-connector { flex: 1; height: 3px; }
+.f12-connector.c1 { background: linear-gradient(90deg, #00A2C7, #330072); }
+.f12-connector.c2 { background: linear-gradient(90deg, #330072, #00A2C7); }
+.f12-labels { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }
+.f12-path-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.52rem, 0.78vw, 0.65rem); color: rgba(229,225,230,0.5); text-align: center; max-width: 72px;
+}
+.f12-headline {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem); color: #F9F6EE; text-align: center; line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.f12-sub {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem); color: #00A2C7; text-align: center;
+}
+
+/* =====================================================
+   FRAME 13 — Interest Accrual Warning
+===================================================== */
+.f13-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #1a0010 0%, #201747 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-5) var(--space-6); gap: var(--space-4); position: relative;
+}
+.f13-warning-banner {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  background: rgba(224,62,82,0.1); border: 1px solid rgba(224,62,82,0.3);
+  border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4);
+}
+.f13-warn-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.f13-warn-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem); color: rgba(249,246,238,0.85); line-height: 1.45;
+}
+.f13-warn-text strong { color: #E03E52; font-weight: 700; }
+.f13-chart-label {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.52rem, 0.78vw, 0.65rem); text-transform: uppercase; letter-spacing: 0.1em; color: rgba(229,225,230,0.35); margin-bottom: 6px;
+}
+.f13-bar-group { display: flex; align-items: flex-end; gap: 8px; height: 56px; }
+.f13-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.f13-bar { width: 100%; border-radius: 3px 3px 0 0; }
+.f13-bar.principal { background: rgba(0,162,199,0.55); }
+.f13-bar.interest  { background: rgba(224,62,82,0.7); }
+.f13-bar-val {
+  font-family: var(--font-body);
+  font-size: clamp(0.48rem, 0.72vw, 0.58rem); color: rgba(249,246,238,0.5);
+}
+.f13-bar-name {
+  font-family: var(--font-body);
+  font-size: clamp(0.48rem, 0.7vw, 0.55rem); color: rgba(229,225,230,0.3); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.f13-glow {
+  position: absolute; bottom: 0; right: 0;
+  width: 160px; height: 100px;
+  background: radial-gradient(ellipse, rgba(224,62,82,0.08), transparent);
+  pointer-events: none;
+}
+
+/* =====================================================
+   FRAME 14 — Don't Borrow Max
+===================================================== */
+.f14-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(150deg, #0d0820 0%, #201747 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-6); text-align: center; position: relative;
+}
+.f14-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(254,216,128,0.12); border: 1px solid rgba(254,216,128,0.3);
+  border-radius: var(--radius-full); padding: 4px 14px;
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.55rem, 0.82vw, 0.68rem); color: #FED880;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.f14-scale { position: relative; width: 144px; height: 72px; }
+.f14-pivot {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 8px; border-radius: 50%; background: rgba(229,225,230,0.5);
+}
+.f14-beam-tilted {
+  position: absolute; top: 3px; left: 18px; right: 18px; height: 3px;
+  background: linear-gradient(90deg, rgba(224,62,82,0.8), rgba(0,162,199,0.5));
+  border-radius: 2px; transform-origin: center; transform: rotate(-8deg);
+}
+.f14-pan-left  { position: absolute; bottom: 2px; left: 8px; }
+.f14-pan-right { position: absolute; bottom: 10px; right: 8px; }
+.f14-pan-string { width: 1px; height: 18px; background: rgba(255,255,255,0.25); margin: 0 auto; }
+.f14-pan-bowl {
+  width: 44px; height: 20px; border-radius: 0 0 22px 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-top: 1px solid transparent;
+}
+.f14-pan-bowl.need  { background: rgba(0,162,199,0.25); border-color: rgba(0,162,199,0.4); }
+.f14-pan-bowl.heavy { background: rgba(224,62,82,0.3);  border-color: rgba(224,62,82,0.5); }
+.f14-pan-label {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+}
+.f14-pan-bowl.need  .f14-pan-label { color: #00A2C7; }
+.f14-pan-bowl.heavy .f14-pan-label { color: #E03E52; }
+.f14-message {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.88rem, 1.35vw, 1.08rem); color: #F9F6EE; line-height: 1.3; max-width: 240px;
+  letter-spacing: -0.01em;
+}
+.f14-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 0.9vw, 0.75rem); color: rgba(229,225,230,0.5); max-width: 220px; line-height: 1.45;
+}
+
+/* =====================================================
+   FRAME 15 — Closing Empowerment
+===================================================== */
+.f15-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #201747 0%, #330072 50%, #201747 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-6); text-align: center; position: relative;
+}
+.f15-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 80%, rgba(0,162,199,0.1), transparent 60%); pointer-events: none; }
+.f15-mountain { position: relative; width: 180px; height: 60px; flex-shrink: 0; }
+.f15-peak { position: absolute; bottom: 0; border-style: solid; border-color: transparent; }
+.f15-peak1 { left: 18px; border-width: 0 38px 52px 38px; border-bottom-color: rgba(0,162,199,0.22); }
+.f15-peak2 { left: 55px; border-width: 0 48px 58px 48px; border-bottom-color: rgba(0,162,199,0.38); }
+.f15-peak3 { right: 12px; border-width: 0 28px 42px 28px; border-bottom-color: rgba(0,162,199,0.18); }
+.f15-snow  { position: absolute; top: 4px; left: 58px; width: 0; height: 0; border-style: solid; border-width: 0 10px 12px 10px; border-color: transparent transparent rgba(249,246,238,0.6) transparent; }
+.f15-path-line { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #00A2C7, #330072, #00A2C7); }
+.f15-headline {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem); color: #F9F6EE; line-height: 1.25; max-width: 240px;
+  letter-spacing: -0.01em;
+}
+.f15-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem); color: rgba(229,225,230,0.55); max-width: 230px; line-height: 1.5;
+}
+.f15-cta-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, rgba(0,162,199,0.18), rgba(51,0,114,0.18));
+  border: 1px solid rgba(0,162,199,0.3); border-radius: var(--radius-full);
+  padding: 5px 16px;
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(0.58rem, 0.88vw, 0.72rem); color: #00A2C7; letter-spacing: 0.06em;
+}
+
+/* =====================================================
+   FRAME 16 — SoFi Brand End Card
+===================================================== */
+.f16-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #201747 0%, #330072 50%, #201747 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-5); padding: var(--space-6); text-align: center;
+  position: relative; overflow: hidden;
+}
+.f16-ring1 { position: absolute; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.04); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.f16-ring2 { position: absolute; width: 210px; height: 210px; border-radius: 50%; border: 1px solid rgba(0,162,199,0.1); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.f16-ring3 { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(0,162,199,0.2); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.f16-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(254,216,128,0.2) 1px, transparent 1px);
+  background-size: 28px 28px; opacity: 0.3;
+}
+.f16-logo-mark {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: #00A2C7;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 30px rgba(0,162,199,0.4);
+  position: relative; z-index: 2;
+}
+.f16-wordmark {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: #F9F6EE;
+  letter-spacing: 0.04em; line-height: 1; position: relative; z-index: 2;
+}
+.f16-wordmark span { color: #00A2C7; }
+.f16-divider { width: 56px; height: 2px; background: linear-gradient(90deg, #00A2C7, #FED880); border-radius: 2px; position: relative; z-index: 2; }
+.f16-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem); color: rgba(249,246,238,0.75);
+  font-style: italic; letter-spacing: 0.04em; position: relative; z-index: 2;
+}
+.f16-url {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.92vw, 0.75rem); color: rgba(229,225,230,0.4);
+  letter-spacing: 0.07em; position: relative; z-index: 2;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+.site-footer {
+  padding: var(--space-10) var(--space-8);
+  border-top: 1px solid var(--color-divider);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+}
+.site-footer a {
+  font-family: var(--font-body);
+  font-size: var(--text-xs); color: var(--color-text-faint); text-decoration: none;
+  transition: color var(--ease-out);
+}
+.site-footer a:hover { color: var(--color-text-muted); }
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 760px) {
+  .storyboard-grid { grid-template-columns: 1fr; padding: 0 var(--space-4) var(--space-16); }
+  .intro { padding: var(--space-10) var(--space-4) var(--space-8); }
+  .site-header { padding: var(--space-4); }
+  .header-brand-sub { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-brand">
+    <div class="header-logo-mark">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-label="SoFi">
+        <text x="11" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">S</text>
+      </svg>
+    </div>
+    <div>
+      <div class="header-brand-title">Visual Storyboard</div>
+      <div class="header-brand-sub">SoFi · Private Student Loans</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="badge badge-blue">16 Sections</span>
+    <span class="badge badge-buttercup">60–90 sec</span>
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-eyebrow">Video Storyboard</div>
+  <h1 class="intro-title">Private Student Loans — Explained</h1>
+  <p class="intro-desc">Sixteen visual sections mapping the narrative arc from emotional hook to SoFi brand close. Each section defines layout, color mood, typography treatment, and on-screen graphic direction.</p>
+  <div class="intro-meta">
+    <span class="intro-meta-item"><span class="intro-meta-dot"></span>SoFi Official Brand Palette</span>
+    <span class="intro-meta-item"><span class="intro-meta-dot"></span>Larsseit ExtraBold + TT Norms</span>
+    <span class="intro-meta-item"><span class="intro-meta-dot"></span>Motion-ready layouts</span>
+  </div>
+</section>
+
+<!-- STORYBOARD GRID -->
+<main class="storyboard-grid">
+
+  <!-- SECTION 01 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 01</span>
+      <span class="frame-tag tag-opening">Opening</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f1-bg">
+        <div class="f1-dots"></div>
+        <div class="f1-glow"></div>
+        <div class="f1-content">
+          <div class="f1-cap">
+            <div class="f1-cap-board"></div>
+            <div class="f1-cap-body"></div>
+            <div class="f1-tassel"></div>
+          </div>
+          <div class="f1-headline">Paying for college<br>is exciting.</div>
+          <div class="f1-sub">And honestly? A little overwhelming.</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Emotional Opening Hook</h2>
+      <p class="frame-script">"Paying for college is exciting. And honestly? A little overwhelming."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Ink-to-Eggplant gradient night sky. Buttercup graduation cap fades in center. Dotted star field. Headline fades in serif display. SoFi Blue arc glow rises from base.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 02 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 02</span>
+      <span class="frame-tag tag-federal">Federal Intro</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f2-bg">
+        <div class="f2-bg-arc"></div>
+        <div class="f2-shield"><span class="f2-shield-icon">🛡</span></div>
+        <div class="f2-text-area">
+          <div class="f2-label">Most families start with</div>
+          <div class="f2-loan-name">Federal Student Loans</div>
+          <div class="f2-pills">
+            <span class="f2-pill blue">U.S. Gov't Backed</span>
+            <span class="f2-pill">Fixed Rates</span>
+            <span class="f2-pill">Strong Protections</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Federal Loans — The Foundation</h2>
+      <p class="frame-script">"Most families start with federal student loans — backed by the U.S. government. Strong protections, flexible repayment, fixed rates."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> SoFi Blue shield slides in from left. Pill badges pop in staggered — 0.3s delay each. Ink-to-Navy gradient bg. Arc decoration top right.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 03 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 03</span>
+      <span class="frame-tag tag-visual">Checklist</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f3-bg">
+        <div class="f3-glow"></div>
+        <div class="f3-title">Federal Loan Benefits</div>
+        <div class="f3-item">
+          <div class="f3-check">✓</div>
+          <div class="f3-item-text"><strong>Flexible repayment</strong> — income-driven options</div>
+        </div>
+        <div class="f3-bar"><div class="f3-bar-fill" style="width:90%"></div></div>
+        <div class="f3-item">
+          <div class="f3-check">✓</div>
+          <div class="f3-item-text"><strong>Fixed interest rates</strong> — set by Congress</div>
+        </div>
+        <div class="f3-bar"><div class="f3-bar-fill" style="width:75%"></div></div>
+        <div class="f3-item">
+          <div class="f3-check">✓</div>
+          <div class="f3-item-text"><strong>Forgiveness programs</strong> — PSLF &amp; IDR eligible</div>
+        </div>
+        <div class="f3-bar"><div class="f3-bar-fill" style="width:60%"></div></div>
+        <div class="f3-item">
+          <div class="f3-check">✓</div>
+          <div class="f3-item-text"><strong>Right first step</strong> — for most students</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Federal Loan Benefits — Checklist</h2>
+      <p class="frame-script">"They come with strong protections, flexible repayment options, and fixed interest rates. For most students, they're the right first step."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> SoFi Blue checklist items reveal on voiceover cue, staggered 0.3s. Progress bars animate width. Buttercup bold labels. Ink bg with SoFi Blue glow right.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 04 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 04</span>
+      <span class="frame-tag tag-visual">Gap Visual</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f4-bg">
+        <div class="f4-label-row">
+          <div class="f4-label-text">Federal Aid</div>
+          <div class="f4-label-text" style="color: rgba(254,216,128,0.75);">The Gap ↑</div>
+          <div class="f4-label-text">Total Cost</div>
+        </div>
+        <div class="f4-track">
+          <div class="f4-fill-federal">
+            <span class="f4-fill-fed-label">$15,000</span>
+          </div>
+          <div class="f4-gap-indicator">
+            <span class="f4-gap-brace">⌃</span>
+            <span class="f4-gap-text">Gap</span>
+          </div>
+          <div class="f4-gap-fill">
+            <span class="f4-gap-amount">$9,800</span>
+          </div>
+        </div>
+        <div class="f4-legend">
+          <div class="f4-legend-item">
+            <div class="f4-legend-dot" style="background:#00A2C7"></div>
+            <div class="f4-legend-label">Federal aid covers</div>
+          </div>
+          <div class="f4-legend-item">
+            <div class="f4-legend-dot" style="background:#FED880; border-radius:1px; border: 1px dashed rgba(254,216,128,0.6);"></div>
+            <div class="f4-legend-label">Private loan fills gap</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">The Funding Gap Appears</h2>
+      <p class="frame-script">"But federal loans have limits. And sometimes, they don't cover everything. That's where private student loans come in."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> SoFi Blue federal bar animates in first. Buttercup dashed gap zone appears with counter animation. Gap amount counts up. Key pivot moment in narrative.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 05 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 05</span>
+      <span class="frame-tag tag-federal">Private Lenders</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f5-bg">
+        <div class="f5-title">Private Student Loans — Who Offers Them</div>
+        <div class="f5-lenders">
+          <div class="f5-lender-card">
+            <div class="f5-lender-icon">🏦</div>
+            <div class="f5-lender-name">Banks</div>
+          </div>
+          <div class="f5-connector">
+            <div class="f5-connector-line"></div>
+            <span>+</span>
+            <div class="f5-connector-line"></div>
+          </div>
+          <div class="f5-lender-card">
+            <div class="f5-lender-icon">🏛</div>
+            <div class="f5-lender-name">Credit Unions</div>
+          </div>
+          <div class="f5-connector">
+            <div class="f5-connector-line"></div>
+            <span>+</span>
+            <div class="f5-connector-line"></div>
+          </div>
+          <div class="f5-lender-card">
+            <div class="f5-lender-icon">💻</div>
+            <div class="f5-lender-name">Online Lenders</div>
+          </div>
+        </div>
+        <div class="f5-bottom">Not the government — but they can <span>fill the gap</span> between aid and total cost</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Who Offers Private Loans</h2>
+      <p class="frame-script">"Private student loans are offered by banks, credit unions, and online lenders — not the government."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Three lender tiles appear left-to-right in sequence. Connecting lines draw in. Deep Eggplant-Ink bg. SoFi Blue accent on the summary line.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 06 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 06</span>
+      <span class="frame-tag tag-visual">Credit Check</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f6-bg">
+        <div class="f6-glow"></div>
+        <div class="f6-score-ring">
+          <svg class="f6-ring-svg" viewBox="0 0 88 88">
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00A2C7"/>
+                <stop offset="100%" stop-color="#FED880"/>
+              </linearGradient>
+            </defs>
+            <circle class="f6-ring-bg" cx="44" cy="44" r="34"/>
+            <circle class="f6-ring-fill" cx="44" cy="44" r="34"/>
+          </svg>
+          <div class="f6-score-num">
+            <div class="f6-score-val">720</div>
+            <div class="f6-score-label">Score</div>
+          </div>
+        </div>
+        <div class="f6-info">
+          <div class="f6-heading">Credit Matters</div>
+          <div class="f6-row">
+            <div class="f6-dot f6-dot-warn"></div>
+            <div class="f6-row-text">Credit check required for most private loans</div>
+          </div>
+          <div class="f6-row">
+            <div class="f6-dot f6-dot-warn"></div>
+            <div class="f6-row-text">Students often lack sufficient credit history</div>
+          </div>
+          <div class="f6-row">
+            <div class="f6-dot f6-dot-ok"></div>
+            <div class="f6-row-text">A cosigner can unlock better rates</div>
+          </div>
+          <div class="f6-cosigner-badge">👥 Cosigner Often Required</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Credit Check &amp; Cosigner Need</h2>
+      <p class="frame-script">"Private loans usually require a credit check. Most students need a cosigner — often a parent — since they don't yet have a long credit history."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> SoFi Blue-to-Buttercup ring animates to 720. Cantaloupe warning dots appear in sequence. Buttercup cosigner badge slides up last. Ink-Eggplant bg.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 07 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 07</span>
+      <span class="frame-tag tag-visual">Interest Rates</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f7-bg">
+        <div class="f7-heading">Interest Rate Types</div>
+        <div class="f7-cards-row">
+          <div class="f7-rate-card fixed">
+            <div class="f7-rate-type">Fixed</div>
+            <div class="f7-rate-value">6.8%</div>
+            <div class="f7-rate-note">Stays the same for the life of the loan. Predictable payments.</div>
+            <svg width="70" height="16" viewBox="0 0 70 16" style="margin-top:4px">
+              <line x1="0" y1="8" x2="70" y2="8" stroke="#00A2C7" stroke-width="2"/>
+            </svg>
+            <div class="f7-rate-bar fixed-bar"></div>
+          </div>
+          <div style="display:flex;align-items:center">
+            <div class="f7-vs">VS</div>
+          </div>
+          <div class="f7-rate-card variable">
+            <div class="f7-rate-type">Variable</div>
+            <div class="f7-rate-value">5.2%+</div>
+            <div class="f7-rate-note">Can rise over time. Lower to start, riskier long-term.</div>
+            <svg width="70" height="16" viewBox="0 0 70 16" style="margin-top:4px">
+              <polyline points="0,8 12,3 24,12 36,4 48,11 60,3 70,8" fill="none" stroke="#FED880" stroke-width="2"/>
+            </svg>
+            <div class="f7-rate-bar variable-bar"></div>
+          </div>
+        </div>
+        <div class="f7-bottom">Both based on <span>your or your cosigner's creditworthiness</span></div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Fixed vs. Variable Rates</h2>
+      <p class="frame-script">"Interest rates can be fixed or variable, and they're based on your — or your cosigner's — creditworthiness."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Two cards slide in from sides simultaneously. SoFi Blue straight line draws (fixed); Buttercup wavy line draws (variable). SVG path animations timed to voiceover.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 08 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 08</span>
+      <span class="frame-tag tag-warning">Repayment</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f8-bg">
+        <div class="f8-heading">Repayment<br>Flexibility Compared</div>
+        <div class="f8-row f8-federal-row">
+          <span class="f8-icon">✅</span>
+          <div>
+            <div class="f8-row-label">Federal Loans</div>
+            <div class="f8-row-text">Income-driven repayment · Forgiveness programs · Deferment options available</div>
+          </div>
+        </div>
+        <div class="f8-row f8-private-row">
+          <span class="f8-icon">⚠️</span>
+          <div>
+            <div class="f8-row-label">Private Loans</div>
+            <div class="f8-row-text">Limited flexibility · No income-driven options · No federal forgiveness programs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Repayment Flexibility Limits</h2>
+      <p class="frame-script">"Repayment flexibility is more limited than with federal loans. There's no income-driven repayment, and no federal forgiveness programs."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Federal card (SoFi Blue border) slides in first, then private card (Poppy border). High contrast intentional. Eggplant-Ink bg with deep purple gradient.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 09 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 09</span>
+      <span class="frame-tag tag-visual">Side-by-Side</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f9-bg">
+        <div class="f9-half federal">
+          <div class="f9-half-label">Federal</div>
+          <div class="f9-half-title">Government Backed Loans</div>
+          <div class="f9-attr"><div class="f9-attr-key">Rates</div><div class="f9-attr-val good">Fixed, set by law</div></div>
+          <div class="f9-attr"><div class="f9-attr-key">Repayment</div><div class="f9-attr-val good">Income-driven options</div></div>
+          <div class="f9-attr"><div class="f9-attr-key">Forgiveness</div><div class="f9-attr-val good">PSLF, IDR eligible</div></div>
+          <div class="f9-attr"><div class="f9-attr-key">Credit check</div><div class="f9-attr-val good">Not required (most)</div></div>
+        </div>
+        <div class="f9-divider-label">VS</div>
+        <div class="f9-half private">
+          <div class="f9-half-label">Private</div>
+          <div class="f9-half-title">Bank / Lender Loans</div>
+          <div class="f9-attr"><div class="f9-attr-key">Rates</div><div class="f9-attr-val neutral">Fixed or variable</div></div>
+          <div class="f9-attr"><div class="f9-attr-key">Repayment</div><div class="f9-attr-val warn">Limited flexibility</div></div>
+          <div class="f9-attr"><div class="f9-attr-key">Forgiveness</div><div class="f9-attr-val warn">Not available</div></div>
+          <div class="f9-attr"><div class="f9-attr-key">Credit check</div><div class="f9-attr-val warn">Required</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Federal vs. Private — Side by Side</h2>
+      <p class="frame-script">[VISUAL: federal vs. private loan side-by-side cards]</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Full-frame split. Rows reveal one by one. SoFi Blue = favorable; Cantaloupe = caution. VS chip floats at center divider. Bone text on deep Ink bg.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 10 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 10</span>
+      <span class="frame-tag tag-visual">3 Questions</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f10-bg">
+        <div class="f10-glow"></div>
+        <div class="f10-eyebrow">Ask Yourself — 3 Questions</div>
+        <div class="f10-q f10-q1">
+          <div class="f10-q-num">1</div>
+          <div class="f10-q-text">Have I truly maxed out my federal aid options first — grants, scholarships, and federal loans?</div>
+        </div>
+        <div class="f10-q f10-q2">
+          <div class="f10-q-num">2</div>
+          <div class="f10-q-text">Do I — or does someone I trust — have the credit to qualify for a competitive rate?</div>
+        </div>
+        <div class="f10-q f10-q3">
+          <div class="f10-q-num">3</div>
+          <div class="f10-q-text">Do I have a realistic plan to repay this loan after graduation?</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">The Three Decision Questions</h2>
+      <p class="frame-script">"Ask yourself three questions… One: maxed out federal aid? Two: credit to qualify? Three: realistic repayment plan?"</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Cards slide in bottom-up in sync with voiceover. SoFi Blue, Berry, Eggplant circles for 1-2-3. Each card scales in with 0.3s stagger on voice cue.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 11 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 11</span>
+      <span class="frame-tag tag-warning">Decision</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f11-bg">
+        <div class="f11-glow"></div>
+        <div class="f11-icon-row">
+          <div class="f11-icon-bubble a">📋</div>
+          <div class="f11-plus">+</div>
+          <div class="f11-icon-bubble b">✅</div>
+        </div>
+        <div class="f11-question">Is a private loan<br>right for you?</div>
+        <div class="f11-sub">If your answer to all three questions is yes — a private loan could be a smart tool for closing the gap.</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">The Decision Moment</h2>
+      <p class="frame-script">"If your answer to all three is yes, a private loan could be a smart tool for closing the gap."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Pause beat. Icons animate then combine. Question text fades in large in display font. SoFi Blue and Buttercup icon pairing. Radial Eggplant glow behind. Tone: contemplative.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 12 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 12</span>
+      <span class="frame-tag tag-visual">Gap Closed</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f12-bg">
+        <div class="f12-checkmark">✓</div>
+        <div class="f12-path-row">
+          <div class="f12-node a">🎓</div>
+          <div class="f12-connector c1"></div>
+          <div class="f12-node b">💰</div>
+          <div class="f12-connector c2"></div>
+          <div class="f12-node c">🏁</div>
+        </div>
+        <div class="f12-labels">
+          <div class="f12-path-label">Federal Aid</div>
+          <div class="f12-path-label">Private Loan</div>
+          <div class="f12-path-label">Full Coverage</div>
+        </div>
+        <div class="f12-headline">Gap closed.<br>Path complete.</div>
+        <div class="f12-sub">Federal + Private = Full funding</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Path Completing — Gap Closed</h2>
+      <p class="frame-script">[VISUAL: path completing, gap closed]</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Journey path draws left to right. SoFi Blue-to-Eggplant gradient connectors animate in. Final node fills with satisfying scale pop. Checkmark grows from center — payoff moment.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 13 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 13</span>
+      <span class="frame-tag tag-warning">Interest Warning</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f13-bg">
+        <div class="f13-glow"></div>
+        <div class="f13-warning-banner">
+          <span class="f13-warn-icon">⚠️</span>
+          <div class="f13-warn-text"><strong>Interest starts accruing right away</strong> — even before graduation. It adds up quietly.</div>
+        </div>
+        <div>
+          <div class="f13-chart-label">Loan balance growth — $20k at 7%</div>
+          <div class="f13-bar-group">
+            <div class="f13-bar-wrap">
+              <div class="f13-bar principal" style="height:32px"></div>
+              <div class="f13-bar-val">$20k</div>
+              <div class="f13-bar-name">Yr 0</div>
+            </div>
+            <div class="f13-bar-wrap">
+              <div class="f13-bar principal" style="height:32px"></div>
+              <div class="f13-bar interest" style="height:14px;margin-top:2px"></div>
+              <div class="f13-bar-val">+$1.4k</div>
+              <div class="f13-bar-name">Yr 1</div>
+            </div>
+            <div class="f13-bar-wrap">
+              <div class="f13-bar principal" style="height:32px"></div>
+              <div class="f13-bar interest" style="height:22px;margin-top:2px"></div>
+              <div class="f13-bar-val">+$3k</div>
+              <div class="f13-bar-name">Yr 2</div>
+            </div>
+            <div class="f13-bar-wrap">
+              <div class="f13-bar principal" style="height:32px"></div>
+              <div class="f13-bar interest" style="height:30px;margin-top:2px"></div>
+              <div class="f13-bar-val">+$4.5k</div>
+              <div class="f13-bar-name">Yr 3</div>
+            </div>
+            <div class="f13-bar-wrap">
+              <div class="f13-bar principal" style="height:32px"></div>
+              <div class="f13-bar interest" style="height:40px;margin-top:2px"></div>
+              <div class="f13-bar-val">+$6.1k</div>
+              <div class="f13-bar-name">Grad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Interest Accrual Warning</h2>
+      <p class="frame-script">"Interest on private loans starts accruing right away — even before graduation. It's a detail that can add up quietly."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Poppy banner pulses in. Bar chart builds year-by-year: SoFi Blue = principal (static), Poppy = accrued interest (growing each year). Sobering, data-driven visual.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 14 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 14</span>
+      <span class="frame-tag tag-warning">Borrow Smart</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f14-bg">
+        <div class="f14-badge">⚠ Think Before You Max Out</div>
+        <div class="f14-scale">
+          <div class="f14-pivot"></div>
+          <div class="f14-beam-tilted"></div>
+          <div class="f14-pan-left">
+            <div class="f14-pan-string"></div>
+            <div class="f14-pan-bowl need">
+              <span class="f14-pan-label">Need</span>
+            </div>
+          </div>
+          <div class="f14-pan-right">
+            <div class="f14-pan-string"></div>
+            <div class="f14-pan-bowl heavy">
+              <span class="f14-pan-label">Max</span>
+            </div>
+          </div>
+        </div>
+        <div class="f14-message">Borrowing the maximum<br>just because you can?</div>
+        <div class="f14-sub">That's worth a second thought. Only borrow what you truly need.</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Don't Borrow the Maximum</h2>
+      <p class="frame-script">"And borrowing the maximum just because you can? That's worth a second thought."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Balance scale tilts toward "Max" (Poppy side sinks) with spring physics. SoFi Blue "Need" pan stays light. Buttercup warning badge pulses on entry. Message text lands after scale settles.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 15 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 15</span>
+      <span class="frame-tag tag-opening">Closing Message</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f15-bg">
+        <div class="f15-glow"></div>
+        <div class="f15-mountain">
+          <div class="f15-peak f15-peak1"></div>
+          <div class="f15-peak f15-peak2"></div>
+          <div class="f15-peak f15-peak3"></div>
+          <div class="f15-snow"></div>
+          <div class="f15-path-line"></div>
+        </div>
+        <div class="f15-headline">One of the biggest financial<br>decisions you'll ever make.</div>
+        <div class="f15-sub">Take it one question at a time. You have the tools to make the right call.</div>
+        <div class="f15-cta-chip">← Take it step by step →</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">Closing Empowerment Message</h2>
+      <p class="frame-script">"Paying for school is one of the biggest financial decisions you'll ever make. Take it one question at a time."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Mountain/horizon silhouette. Path line draws beneath peaks. Ink-to-Eggplant sky. Headline fades up large. Tone shifts from cautionary to empowering. Transition frame to brand close.</p>
+    </div>
+  </article>
+
+  <!-- SECTION 16 -->
+  <article class="frame-card">
+    <div class="frame-number-row">
+      <span class="frame-num">Section 16</span>
+      <span class="frame-tag tag-brand">Brand End Card</span>
+    </div>
+    <div class="frame-canvas">
+      <div class="f16-bg">
+        <div class="f16-dots"></div>
+        <div class="f16-ring1"></div>
+        <div class="f16-ring2"></div>
+        <div class="f16-ring3"></div>
+        <div class="f16-logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="SoFi">
+            <text x="14" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="bold" fill="white">S</text>
+          </svg>
+        </div>
+        <div class="f16-wordmark">So<span>Fi</span></div>
+        <div class="f16-divider"></div>
+        <div class="f16-tagline">Get your money right.</div>
+        <div class="f16-url">sofi.com/student-loans</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <h2 class="frame-title">SoFi Brand End Card</h2>
+      <p class="frame-script">[SOFI LOGO] "SoFi. Get your money right."</p>
+      <p class="frame-notes"><svg class="frame-notes-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Concentric rings pulse outward from center on logo reveal (Ink + SoFi Blue). SoFi Blue logo mark scales up. SoFi Blue accent on "Fi". Blue-to-Buttercup divider line. Holds 3–4 sec. Bone on Ink + Eggplant bg.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  <span style="font-family:var(--font-body);font-size:var(--text-xs);color:var(--color-text-faint)">SoFi Private Student Loans · Visual Storyboard · 16 Sections · 2026</span>
+</footer>
+
+<script>
+// Theme toggle
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  r.setAttribute('data-theme', d);
+  function setIcon(mode) {
+    if (!t) return;
+    t.innerHTML = mode === 'dark'
+      ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  setIcon(d);
+  if (t) {
+    t.addEventListener('click', () => {
+      d = d === 'dark' ? 'light' : 'dark';
+      r.setAttribute('data-theme', d);
+      setIcon(d);
+    });
+  }
+})();
+
+// Scroll-in entrance animation
+if (typeof IntersectionObserver !== 'undefined') {
+  const cards = document.querySelectorAll('.frame-card');
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, 50);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  cards.forEach(card => obs.observe(card));
+}
+</script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
